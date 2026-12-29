@@ -331,7 +331,7 @@ function riseTime(planet, days, longitude, latitude, setting, altitude) {
     let previous = 0;
     while (Math.abs(time - previous) > 1 / (24 * 60 * 60)) {
         // Meridian transit RA (Equation of Time)
-        let { RA, dec } = position(planet, time);
+        const { RA, dec } = position(planet, time);
         const GMST0 = meanSun(time) + 180;
         const transit = norm(RA - GMST0 - longitude);
         

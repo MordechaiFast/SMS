@@ -1,5 +1,3 @@
-import { days, daysToDate, riseTime } from "../planetaryPositions.js";
-
 function fullCityName(cityData) {
   const { name, state, country } = cityData;
   if (country === 'IL') {
@@ -51,16 +49,6 @@ function latStr(latitude) {
   const seconds = Math.round((decimalDegrees * 60 - minutes) * 60);
   const dir = degrees >= 0 ? 'N' : 'S';
   return `${Math.abs(degrees)}°${String(minutes).padStart(2, '0')}'${String(seconds).padStart(2, '0')}"${dir}`;
-}
-
-function degMin(decimal) {
-  let degrees = Math.trunc(decimal);
-  const sign = Math.sign(decimal);
-  const decimalDegrees = Math.abs(decimal - degrees);
-  degrees = Math.abs(degrees);
-  let minutes = Math.round(decimalDegrees * 60);
-  if (minutes == 60) { degrees++; minutes = 0; }
-  return `${sign == -1 ? '-' : ''}${degrees}°${String(minutes).padStart(2, '0')}'`;
 }
 
 function directionStr(deg) {
@@ -149,6 +137,18 @@ function hebrewDate(date) {
   }
 }
 
+function degMin(decimal) {
+  let degrees = Math.trunc(decimal);
+  const sign = Math.sign(decimal);
+  const decimalDegrees = Math.abs(decimal - degrees);
+  degrees = Math.abs(degrees);
+  let minutes = Math.round(decimalDegrees * 60);
+  if (minutes == 60) { degrees++; minutes = 0; }
+  return `${sign == -1 ? '-' : ''}${degrees}°${String(minutes).padStart(2, '0')}'`;
+}
+
+import { days, daysToDate, riseTime } from "../planetaryPositions.js";
+
 function sunRiseSet(dateStr, locationData, evening = false) {
   const time = riseTime(
     "Sun", days(dateStr), locationData.lon, locationData.lat, evening);
@@ -156,7 +156,12 @@ function sunRiseSet(dateStr, locationData, evening = false) {
 }
 
 export {
-  fullCityName, getTimezoneName, getOffsetMinutes, formatOffset, longStr, 
-  latStr, degMin, directionStr, fullDate, currentDateInTimeZone, currentTimeStr, 
-  timeZoneStr, hebrewNumber, hebrewDate, sunRiseSet
+  fullCityName, 
+  formatOffset,
+  longStr, latStr,
+  directionStr,
+  fullDate, currentDateInTimeZone, currentTimeStr, timeZoneStr,
+  hebrewDate,
+  degMin,
+  sunRiseSet,
 }
