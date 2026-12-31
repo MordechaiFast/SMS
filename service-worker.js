@@ -1,4 +1,4 @@
-const CACHE_NAME = "sms-cache-v9";
+const CACHE_NAME = "sms-cache-v12";
 const FILES_TO_CACHE = [
   "./index.html",
   "./app.js",
@@ -17,6 +17,10 @@ const FILES_TO_CACHE = [
   "./zmanim/computations.js",
   "./zmanim/zmanim.js",
   "./zmanim/temporalHours.js",
+  "./icon.png",
+  "./icon512.png",
+  "./favicon.svg",
+  "./favicon.ico",
 ];
 
 self.addEventListener("install", (event) => {
