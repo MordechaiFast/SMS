@@ -3,29 +3,28 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Sun Position Zmanim</title>
-  
-  <link rel="manifest" href="manifest.json" />
+  <title>Stars and Zmanim</title>
+
+  <link rel="manifest" href="./manifest.json" />
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="style.css" />
-  <script src="../keys.js"></script>
-  <script src="../api.js"></script>
+  <link rel="stylesheet" href="./style.css" />
+  <script src="./keys.js"></script>
+  <script src="./api.js"></script>
 </head>
 <body>
-  <h1>Sun Position Zmanim</h1>
+  <h1>Stars and Zmanim</h1>
   <main>
-    <section id="form-section">
-      Search by:
+    <section id="form-section" aria-label="Location and date">
+      <div>Search by:</div>
       <form id="input-form">
         <div class="form-group-row">
           <div class="form-group">
             <label for="city">City:</label>
-            <input 
-              type="text" 
-              id="city" 
-              name="city" 
-              placeholder="Enter city name" 
-              required
+            <input
+              type="text"
+              id="city"
+              name="city"
+              placeholder="Enter city name"
             >
           </div>
           <button type="submit" class="btn-submit">Find city</button>
@@ -62,48 +61,124 @@
             <label for="lon" class="unit-label">°E</label>
           </div>
           <button type="submit" class="btn-submit">Find Location</button>
-        </div>  
+        </div>
         <div id="current-location" class="form-group">
           <label for="current-location-btn">or</label>
           <button type="button" id="current-location-btn" class="btn-submit">Use current location</button>
         </div>
       </form>
+      <div class="form-group">
+        <label for="date"><strong>Date:</strong></label>
+        <input type="date" id="date" name="date" required>
+      </div>
       <div id="error" role="alert" aria-live="polite"></div>
     </section>
 
-    <section id="results" class="results-card" aria-live="polite">
+    <section id="shared-results" class="results-card" aria-live="polite">
       <div class="card-left">
         <div class="city" id="card-city"></div>
         <span id="card-coords"></span>
-        <strong>Davening Direction:</strong> <span id="card-direction"></span>
-        <div class="form-group">
-          <label for="date"><strong>Date:</strong></label>
-          <input
-            type="date"
-            id="date"
-            name="date"
-            required
-          >
-        </div>
         <span id="card-date"></span>
         <span id="card-hebrew-date"></span>
         <strong>Timezone:</strong> <span id="card-tz"></span>
         <strong>Current time:</strong> <span id="card-current-time"></span>
-        <button type="button" id="zmanim-toggle" class="btn-secondary">Fewer zmanim</button>
-      </div>
-
-      <div class="card-right">
-        <table class="daily-data" dir="rtl">
-          <thead></thead>
-          <tbody id="zmanim-body">
-          </tbody>
-        </table>
+        <strong>Davening Direction:</strong> <span id="card-direction"></span>
+        <button type="button" id="list-toggle" class="btn-secondary">All stars</button>
+        <button type="button" id="zmanim-toggle" class="btn-secondary" hidden>Fewer zmanim</button>
       </div>
     </section>
-    
-    <section id="settings">
+
+    <div class="tabs" role="tablist" aria-label="Astronomy and zmanim">
+      <button type="button" id="stars-tab" class="tab" role="tab"
+        aria-controls="stars-panel" aria-selected="true" tabindex="0">Stars</button>
+      <button type="button" id="zmanim-tab" class="tab" role="tab"
+        aria-controls="zmanim-panel" aria-selected="false" tabindex="-1">Zmanim</button>
+    </div>
+
+    <section id="stars-panel" class="tab-panel" role="tabpanel"
+      aria-labelledby="stars-tab">
+      <section id="stars-results" class="feature-results">
+        <div id="stars-sunset">
+          <strong><span id="sunset-label">Sunset</span>:</strong>
+          <span id="card-sunset"></span>
+        </div>
+        <div class="visible-stars">
+          <h3>Visible Stars</h3>
+          <table class="daily-data">
+            <thead>
+              <tr>
+                <th>Solar height</th>
+                <th>Time</th>
+                <th>Des.</th>
+                <th>Azimuth</th>
+                <th>Altitude</th>
+                <th>Name</th>
+              </tr>
+            </thead>
+            <tbody id="visible-stars-body"></tbody>
+          </table>
+        </div>
+        <div class="close-stars">
+          <h3>Contiguous Stars</h3>
+          <table class="daily-data">
+            <thead>
+              <tr>
+                <th>Solar height</th>
+                <th>Time</th>
+                <th>Des.</th>
+                <th>Des.</th>
+                <th>Des.</th>
+              </tr>
+            </thead>
+            <tbody id="close-stars-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+    </section>
+
+    <section id="stars-settings" class="settings-section">
       <div class="settings-card">
-        <h2>Settings</h2>
+        <h2>Stars Settings</h2>
+        <div class="settings-grid">
+          <fieldset class="settings-group">
+            <legend>Time of day</legend>
+            <label class="choice-row">
+              <input type="radio" name="morn-eve" id="eve" value="evening" checked>
+              <span>Evening</span>
+            </label>
+            <label class="choice-row">
+              <input type="radio" name="morn-eve" id="morn" value="morning">
+              <span>Morning</span>
+            </label>
+          </fieldset>
+          <div class="form-group full-width">
+            <label for="atmospheric-extinction">Atmospheric extinction:</label>
+            <input type="number" id="atmospheric-extinction" name="atmospheric-extinction"
+              min="0.01" max="1.0" step="0.01" value="0.7" required>
+          </div>
+          <div class="form-group full-width">
+            <label for="max-distance">"Contiguous" limit:</label>
+            <input type="number" id="max-distance" name="max-distance"
+              min="1" max="15" step="any" value="7.5" required>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="zmanim-panel" class="tab-panel" role="tabpanel"
+      aria-labelledby="zmanim-tab" hidden>
+      <section id="zmanim-results" class="feature-results">
+        <table class="daily-data" dir="rtl">
+          <thead></thead>
+          <tbody id="zmanim-body"></tbody>
+        </table>
+      </section>
+    </section>
+
+    <section id="zmanim-settings" class="settings-section" hidden>
+      <div class="settings-card">
+        <h2>Zmanim Settings</h2>
         <div class="settings-grid">
           <fieldset class="settings-group">
             <legend>Temporal Hour Method</legend>
@@ -112,7 +187,7 @@
               <span>גר"א/לבוש Hours - Sunrise to Sunset</span>
             </label>
             <label class="choice-row">
-              <input type="radio" name="gra-mga" id="setting-mga" value="MGA2">
+              <input type="radio" name="gra-mga" id="setting-mga2" value="MGA2">
               <span>מג"א/רמב"ן זמניות - Dawn to Dusk with twilight as a proportion of the daylight hours</span>
             </label>
             <label class="choice-row">
@@ -126,7 +201,6 @@
             </label>
             <p class="settings-note">Not by fixed proportions of the day</p>
           </fieldset>
-    
           <fieldset class="settings-group">
             <legend>Twilight Angles</legend>
             <div class="form-group">
@@ -141,11 +215,10 @@
               <label for="setting-misheyakir" class="twilight-label">משיכיר</label>
               <select id="setting-misheyakir">
                 <option value="11.5">11.5° (50 min)</option>
-                <!--option value="11">11° (48 min)</option-->
                 <option value="10.2" selected>10.2° (44 min)</option>
               </select>
             </div>
-            <div class="form-group">  
+            <div class="form-group">
               <label for="setting-tzeit" class="twilight-label">צאת הכוכבים</label>
               <select id="setting-tzeit">
                 <option value="3.65">3.65° (13.5 min)</option>
@@ -155,12 +228,10 @@
                 <option value="6.45">6.45° (27 min)</option>
               </select>
             </div>
-            <div class="form-group">  
+            <div class="form-group">
               <label for="setting-shabbat" class="twilight-label">צאת שבת</label>
               <select id="setting-shabbat">
                 <option value="8.5" selected>8.5° (36 min)</option>
-                <!--option value="9.28">9.28° (40 min)</option-->
-                <!--option value="16.02">16.02° (72 min)</option-->
                 <option value="19.75">19.75° (90 min)</option>
                 <option value="25.9">25.9° (120 min)</option>
               </select>
@@ -171,8 +242,6 @@
     </section>
   </main>
 
-  <script type="module" src="script.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/eruda"></script>
-  <script>eruda.init();</script>
+  <script type="module" src="./app.js"></script>
 </body>
 </html>

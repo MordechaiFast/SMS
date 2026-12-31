@@ -1,0 +1,17 @@
+{
+  "name": "Stars and Zmanim",
+  "icons": [
+    {
+      "src": "./zmanim/icon.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./zmanim/icon512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "start_url": "./",
+  "display": "standalone"
+}

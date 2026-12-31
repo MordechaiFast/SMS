@@ -21,7 +21,7 @@ function todaysStars(date, stars, translations, maxDistance) {
       date
     );
     starMeans.push({
-      name: translations[star.name] ?? "",
+      name: translations[star.name] ? star.name : "",
       des: `${star.des.slice(-3)} ${star.con}`,
       rightAscension: starToday.RA,
       declination: starToday.dec,
@@ -69,7 +69,7 @@ function todaysPlanets(date, translations) {
   }));
   planetMeans.sort((a, b) => a.dec - b.dec);
   planetMeans = planetMeans.map(p => ({
-    name: translations[p.name] ?? p.name,
+    name: /* translations[p.name] ?? */ p.name,
     des: p.name,
     rightAscension: p.RA,
     declination: p.dec,

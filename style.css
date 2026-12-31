@@ -49,6 +49,15 @@ body {
 }
 
 main {
+  display: grid;
+  grid-template-columns: minmax(230px, 0.85fr) minmax(0, 1.6fr);
+  grid-template-areas:
+    "form form"
+    "location tabs"
+    "location results"
+    "settings settings";
+  gap: 1rem;
+  align-items: stretch;
   width: min(92vw, var(--max-width));
   background: var(--color-surface);
   padding: 1.25rem;
@@ -57,9 +66,53 @@ main {
 }
 
 #form-section {
+  grid-area: form;
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
+}
+
+#form-section input[type="date"] {
+  width: 10rem;
+  flex: 0 0 auto;
+}
+
+#shared-results{
+  grid-area: location;
+}
+
+#shared-results .card-left{
+  flex-basis: 100%;
+  border-right: none;
+  padding-right: 0;
+}
+
+#shared-results .btn-secondary{
+  margin-top: 0.2rem;
+  align-self: flex-start;
+}
+
+#stars-panel,
+#zmanim-panel{
+  grid-area: results;
+  min-width: 0;
+}
+
+.feature-results{
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+  padding: 1rem;
+  border-radius: 10px;
+  box-shadow: var(--shadow-results);
+  background: linear-gradient(180deg, var(--color-surface), var(--color-surface-soft));
+}
+
+.feature-results .visible-stars,
+.feature-results .close-stars{
+  width: 100%;
+  overflow-x: auto;
 }
 
 h1 {
@@ -292,8 +345,13 @@ form {
   text-align: left;
 }
 
-#settings{
+.settings-section{
   margin-top: 1rem;
+  grid-area: settings;
+}
+
+.settings-section[hidden]{
+  display: none;
 }
 
 .settings-card{
@@ -340,14 +398,27 @@ form {
   color: var(--color-label);
 }
 
-#settings .form-group{
+.settings-section .form-group{
   display: grid;
   grid-template-columns: minmax(7rem, auto) minmax(0, 1fr);
   gap: 0.75rem;
   align-items: center;
 }
 
-#settings .form-group label{
+#stars-settings .settings-grid > .form-group{
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+#stars-settings .settings-grid > .form-group label{
+  min-width: 0;
+  white-space: normal;
+}
+
+#stars-settings .settings-grid > .form-group input[type="number"]{
+  width: 5.5rem;
+}
+
+.settings-section .form-group label{
   min-width: 0;
 }
 
@@ -389,6 +460,14 @@ form {
 
 /* responsive */
 @media (max-width:640px){
+  main{
+    display: block;
+  }
+  .tabs,
+  #stars-panel,
+  #zmanim-panel{
+    margin-top: 1rem;
+  }
   .form-group-row .btn-submit{
     width: 100%;
     flex-basis: 100%;
@@ -403,10 +482,63 @@ form {
   .card-right{
     padding-left: 0;
   }
-  #settings .form-group{
+  .settings-section .form-group{
     grid-template-columns: 1fr;
   }
   .twilight-label{
     justify-self: start;
   }
+}
+
+.tabs{
+  grid-area: tabs;
+  display: flex;
+  gap: 0.5rem;
+  align-self: start;
+  border-bottom: 1px solid var(--color-border-soft);
+}
+
+.tab{
+  padding: 0.75rem 1.25rem;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tab[aria-selected="true"]{
+  border-bottom-color: var(--color-input-focus);
+  color: var(--color-input-focus);
+}
+
+.tab:focus-visible{
+  outline: 2px solid var(--color-input-focus);
+  outline-offset: 2px;
+}
+
+.tab-panel[hidden]{
+  display: none;
+}
+
+.tab-panel h3{
+  margin: 0 0 0.65rem;
+}
+
+.tab-panel .visible-stars,
+.tab-panel .close-stars{
+  width: 100%;
+  overflow-x: auto;
+}
+
+.tab-panel th{
+  padding: 0.45rem;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.tab-panel table{
+  min-width: 100%;
 }
